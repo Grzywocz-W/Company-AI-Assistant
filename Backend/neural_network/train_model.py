@@ -31,7 +31,7 @@ class GuardrailDataset(Dataset):
 
 def train():
     #1. Wczytanie datasetu
-    # Skrypt odpalamy z Backend/neural_network/ więc ścieżka względna
+    # Skrypt włącza się z poziomu Backend/neural_network/ więc wykorzystana ścieżka względna
     torch.manual_seed(42)
     np.random.seed(42)
     sciezka_csv = 'data/guardrail_dataset.csv'
@@ -211,11 +211,18 @@ def train():
     plt.close()
     print("[TRAIN] Macierz pomyłek (wykres) zapisana w: data/confusion_matrix.png")
 
-    # 10. Wykres loss
+    # 10. Wykres straty
     os.makedirs('data', exist_ok=True)
     plt.figure(figsize=(10, 5))
-    plt.plot(train_losses, label='Strata treningowa (Train Loss)', color='royalblue', linewidth=2)
-    plt.plot(val_losses, label='Strata walidacyjna (Val Loss)', color='darkorange', linewidth=2, linestyle='--')
+    plt.plot(train_losses,
+             label='Strata treningowa (Train Loss)',
+             color='royalblue',
+             linewidth=2)
+    plt.plot(val_losses,
+             label='Strata walidacyjna (Val Loss)',
+             color='darkorange',
+             linewidth=2,
+             linestyle='--')
     plt.title('Krzywa uczenia sieci Guardrail (Loss Curve)')
     plt.xlabel('Epoka')
     plt.ylabel('BCELoss')

@@ -11,12 +11,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from configLoader import loadConfig
 
 
-
-
-
 fake = Faker('pl_PL')
-
-
 
 def usun_polskie_znaki(tekst):
     return unicodedata.normalize('NFKD', tekst).encode('ascii', 'ignore').decode('utf-8')
@@ -115,11 +110,8 @@ PRODUKTY_MOCK = {
 }
 
 
+
 #####===========cześć właściwa++++###
-
-
-
-
 
 
 def generuj_baze_danych(liczba_klientow=300, liczba_zamowien=1000):
@@ -201,9 +193,7 @@ def generuj_baze_danych(liczba_klientow=300, liczba_zamowien=1000):
                     INSERT INTO produkty (nazwa_produktu, kategoria_produktu)
                     VALUES (%s, %s)
                 """
-                cursor.execute(sql,
-                               (nazwa_produktu, kategoria)
-                               )
+                cursor.execute(sql,(nazwa_produktu, kategoria))
                 #id wstawionego produktu znajduje się pod kluczem (nazwa, kategoria)
                 produkty_ids[(nazwa_produktu, kategoria)] = cursor.lastrowid
 
@@ -225,14 +215,11 @@ def generuj_baze_danych(liczba_klientow=300, liczba_zamowien=1000):
             )
             status_zamowienia = random.choices(
                 STATUSY_ZAMOWIENIA,
-                weights=[10, 20,
-                         15, 20,
-                         25, 5,
-                         5],
+                weights=[10, 20, 15, 20, 25, 5, 5],
                 k=1,
             )[0]
 
-            #lsoowanie kategorii, a potem produktu z tej niej
+            #losowanie kategorii, a potem produktu z niej
             kategoria = random.choice(list(PRODUKTY_MOCK.keys()))
             produkt_nazwa, cena_jednostkowa = random.choice(PRODUKTY_MOCK[kategoria])
 
