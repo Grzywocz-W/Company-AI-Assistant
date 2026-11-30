@@ -1,7 +1,7 @@
 #createVectorDB.py
 import os
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.document_loaders import (PyPDFDirectoryLoader, DirectoryLoader, TextLoader, UnstructuredWordDocumentLoader)
+from langchain_community.document_loaders import (PyPDFDirectoryLoader, DirectoryLoader, TextLoader, Docx2txtLoader)
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
@@ -11,7 +11,6 @@ from configLoader import loadConfig
 api_key = os.getenv("Gemini_API_Key")
 backendConfig = loadConfig('.env')
 
-#pdf_paths = "documents/regulamin.pdf"
 
 pdfs_path = backendConfig.get("DOCUMENTS_PATH")
 db_path = backendConfig.get("VECTOR_DB_PATH")
@@ -47,7 +46,7 @@ def createVectorDataBase():
         docxLoader = DirectoryLoader(
             pdfs_path,
             glob="**/*.docx",
-            loader_cls=UnstructuredWordDocumentLoader
+            loader_cls=Docx2txtLoader
         )
         loaded_docxDocs = docxLoader.load()
         allDocuments += loaded_docxDocs

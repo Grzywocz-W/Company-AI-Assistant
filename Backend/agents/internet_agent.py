@@ -61,7 +61,7 @@ class InternetAgent:
             handle_parsing_errors=True,
             )
 
-    def searchSearXNG(self, query: str):
+    def searchSearXNG(self, query: str) -> str:
         results = self.searxInternet.results(
             query,
             num_results=5

@@ -6,7 +6,7 @@ class modelsList(Enum):
     gemi3_5_fl = "google/gemini-3.5-flash-lite"
     gemi3_1_fl = "google/gemini-3.1-flash-lite"
 
-    gpt4o_mini = "openai/gpt-4o-mini"
+    #gpt4o_mini = "openai/gpt-4o-mini"
 
     ollama_llama3 = "ollama/llama3"
 

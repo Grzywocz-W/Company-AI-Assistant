@@ -21,7 +21,7 @@ api_key = os.getenv("Gemini_API_Key")
 
 
 class RagAgent:
-    def __init__(self, model: modelsList,db_path: str = "vectorDB"):
+    def __init__(self, model: modelsList, db_path: str = "vectorDB"):
         self.model = createLLM(model, temperature=0.0)
 ##        self.agent = ChatGoogleGenerativeAI(
 ##            model=model.value,#jest to enum, a nie tablica
@@ -29,7 +29,6 @@ class RagAgent:
 ##            temperature=0.1#małą kreatywność
 ##            )
 
-        
         embeddingModel = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001", google_api_key=api_key)
 
         try:
@@ -57,19 +56,12 @@ class RagAgent:
                 return(f"Błąd przeszukiwania dokumentów: {e}")
 
 
-
-        
-        
         self.tools =[
             Tool(name = "searchDocuments",
                  func= searchVectorDataBase,
                  description = "Używaj do przeszukiwania dokumentów"
                  ),
             ]
-        
-
-        
-        
 
         prompt = PromptTemplate.from_template(RAG_PROMPT)
         reactAgent = create_react_agent(self.model, self.tools, prompt)
@@ -80,6 +72,7 @@ class RagAgent:
             verbose=True,#wypisuje w konsoli jak myśli
             handle_parsing_errors=True,
             )
+
 
 
     def ragAgentResponse(self, inputText: str):
@@ -96,5 +89,3 @@ class RagAgent:
         except Exception as e:
             print(f"[RAG_agent] Błąd wywołania agenta: {e}")
             return f"Błąd komunikacji z agentem RAG: {e}"
-
-
