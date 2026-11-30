@@ -183,10 +183,6 @@ function App() {
                             <div className="iconSub">Inteligentny asystent sklepu internetowego</div>
                         </div>
                     </div>
-                    <div className="headerRight">
-                        <a className="gitHubLink" href="https://github.com/"
-                            target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    </div>
                 </header>
 
                 <main className="layout">

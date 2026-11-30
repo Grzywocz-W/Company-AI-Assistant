@@ -73,13 +73,6 @@
     --iconSubtitleFontSize: 0.9rem;
     --iconSubtitleOpacity: 0.85;
     --iconTextNameSpacingBetweenLetters: 0.64px;
-    /*github*/
-    /*przycisk GitHub*/
-    --gitHubLinkFontSize: 0.82rem;
-    --gitHubLinkHoverColor: #faeded;
-    --gitHubLinkPadding: 8px 16px;
-    --gitHubLinkHoverPixels: -4px;
-    --gitHubLinkTransDuration: 0.8s; /*takie ociężałe*/
     /*siatka główna i kolumny*/
     --chatWindowApperanceDuration: 2s; /*ładne i długie*/
     --leftColWidth: 240px;
@@ -273,21 +266,6 @@
     gap: 12px;
 }
 
-.gitHubLink {
-    padding: var(--gitHubLinkPadding);
-    border-radius: 999px;
-    border: 1px solid var(--card-border);
-    font-size: var(--gitHubLinkFontSize);
-    color: var(--page-text);
-    transition: all var(--gitHubLinkTransDuration);
-    text-decoration: none;
-}
-
-    .gitHubLink:hover {
-        color: var(--gitHubLinkHoverColor);
-        transform: translateY(var(--gitHubLinkHoverPixels));
-        border-color: var(--accent);
-    }
 
 
 /* ---------- Instrukcja (akordeon) ---------- */
