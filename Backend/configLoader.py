@@ -1,24 +1,26 @@
 import os
-def loadConfig(filePath = ".env"):#zakładamy, że plik konfiguracyjny jest w tym samym miejscu co jego loader
-    settingsData = {}
-    if not (os.path.exists(filePath)):
-        print("PLIK USTAWIEŃ USZKODZONY")
-        return settingsData
 
-    try:
-        configTxtFile = open(filePath,"r",encoding="utf-8")
-        lines = configTxtFile.readlines()
-        configTxtFile.close()
-        
-        for line in lines:
-            if line and not (line.startswith('#')):#umożliwiamy komentarz
-                if "=" in line:
-                    key, content = line.split("=",1)#bo URL też mają =
-                    settingsData[key.strip()]=content.strip()
-    except IOError as e:
-        print(f"BŁĄD ODCZYTU USTAWIEŃ: {e}")
-    except Exception as e:
-        print(f"NIEOCZEKIWANY BŁĄD KONFIGURACJI: {e}")
+KNOWN_KEYS = (
+    "MAIN_MODEL", "OLLAMA_URL", "ALLOWED_ADMIN_IP", "ADMIN_PASSWORD",
+    "SESSION_LIFESPAN_LIMIT", "SEARXNG_URL", "DOCUMENTS_PATH", "VECTOR_DB_PATH",
+    "DB_NAME", "DB_HOST_CUSTOMER", "DB_USER_CUSTOMER", "DB_PASSWORD_CUSTOMER",
+    "DB_HOST_ADMIN", "DB_USER_ADMIN", "DB_PASSWORD_ADMIN",
+)
+
+def loadConfig(filePath=".env"):
+    settingsData = {}
+    if os.path.exists(filePath):
+        try:
+            with open(filePath, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        key, content = line.split("=", 1)
+                        settingsData[key.strip()] = content.strip().strip("'\"")
+        except IOError as e:
+            print(f"BŁĄD ODCZYTU USTAWIEŃ: {e}")
+    # zmienne środowiskowe (Docker) mają pierwszeństwo
+    for key in KNOWN_KEYS:
+        if key in os.environ:
+            settingsData[key] = os.environ[key]
     return settingsData
-                
-    

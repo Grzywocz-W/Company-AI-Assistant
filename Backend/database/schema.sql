@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS e_commerce_db
 USE e_commerce_db;
 
 -- 1. Tabela Klienci
-CREATE TABLE IF NOT EXISTS KLIENCI (
+CREATE TABLE IF NOT EXISTS klienci (
     id_klienta INT AUTO_INCREMENT PRIMARY KEY,
     imie VARCHAR(50) NOT NULL,
     nazwisko VARCHAR(50) NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS KLIENCI (
 ) ENGINE=InnoDB;
 
 -- 2. Tabela Produkty
-CREATE TABLE IF NOT EXISTS PRODUKTY (
+CREATE TABLE IF NOT EXISTS produkty (
     id_produktu INT AUTO_INCREMENT PRIMARY KEY,
     nazwa_produktu VARCHAR(150) NOT NULL,
     kategoria_produktu VARCHAR(50) NOT NULL
@@ -69,15 +69,15 @@ CREATE TABLE IF NOT EXISTS zamowienia (
 -- 4. Utworzenie użytkowników bazy danych
 
 -- Użytkownik dla zwykłego klienta (tylko odczyt)
-CREATE USER IF NOT EXISTS 'db_user'@'localhost' IDENTIFIED BY 'db_password';
-GRANT SELECT ON e_commerce_db.* TO 'db_user'@'localhost';
+CREATE USER IF NOT EXISTS 'db_user'@'%' IDENTIFIED BY 'db_password';
+GRANT SELECT ON e_commerce_db.* TO 'db_user'@'%';
 
 -- Użytkownik dla administratora (pełen dostęp do danych, bez zmian struktury)
-CREATE USER IF NOT EXISTS 'agent_admin'@'localhost' IDENTIFIED BY 'admin_password';
+CREATE USER IF NOT EXISTS 'agent_admin'@'%' IDENTIFIED BY 'admin_password';
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON e_commerce_db.klienci TO 'agent_admin'@'localhost';
-GRANT SELECT, INSERT, UPDATE, DELETE ON e_commerce_db.produkty TO 'agent_admin'@'localhost';
-GRANT SELECT, INSERT, UPDATE, DELETE ON e_commerce_db.zamowienia TO 'agent_admin'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON e_commerce_db.klienci TO 'agent_admin'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON e_commerce_db.produkty TO 'agent_admin'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON e_commerce_db.zamowienia TO 'agent_admin'@'%';
 
 -- Odświeżenie uprawnień
 FLUSH PRIVILEGES;
