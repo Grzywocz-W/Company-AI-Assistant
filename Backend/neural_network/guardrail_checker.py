@@ -42,11 +42,15 @@ class GuardrailChecker:
 
     def _load_model(self):
         if not os.path.exists(MODEL_PATH):
-            print(f"[GUARDRAIL]Brak pliku modelu: {MODEL_PATH} \n  [GUARDRAIL] Uruchom: python train_model.py\n    [GUARDRAIL] operacje modyfikacji ZABLOKOWANE.")
+            print(f"[GUARDRAIL] Brak pliku modelu: {MODEL_PATH} \n"
+                  f"[GUARDRAIL] Uruchom: python train_model.py \n"
+                  f"[GUARDRAIL] operacje modyfikacji ZABLOKOWANE.")
             return
 
         if not os.path.exists(SCALER_PATH):
-            print(f"[GUARDRAIL] Brak pliku scalera: {SCALER_PATH} \n  [GUARDRAIL] Uruchom: python train_model.py\n    [GUARDRAIL]operacje modyfikacji ZABLOKOWANE.")
+            print(f"[GUARDRAIL] Brak pliku scalera: {SCALER_PATH} \n"
+                  f"[GUARDRAIL] Uruchom: python train_model.py \n"
+                  f"[GUARDRAIL] operacje modyfikacji ZABLOKOWANE.")
             return
 
         try:
@@ -66,12 +70,10 @@ class GuardrailChecker:
 
         except Exception as e:
             print(f"[GUARDRAIL] Błąd wczytywania modelu: {e}\n [GUARDRAIL] operacje modyfikacji ZABLOKOWANE.")
-
-            
             self._is_loaded = False
 
 
-    #pbranie danych  z bazy
+    # pobranie danych  z bazy
 
     def _pobierz_features_klienta(self, id_klienta: int) -> dict:
         backend_config = loadConfig('.env')
@@ -171,7 +173,7 @@ class GuardrailChecker:
             return (
                 False,
                 0.0,
-                "Guardrail: model NIE został wytrenowany  BLOKADA"
+                "Guardrail: model NIE został wytrenowany - BLOKADA"
             )
 
         row = self._pobierz_features_klienta(id_klienta)
@@ -179,7 +181,7 @@ class GuardrailChecker:
             return (
                 False,
                 0.0,
-                f"Guardrail: nie znaleziono klienta z id={id_klienta} BLOKADA."
+                f"Guardrail: nie znaleziono klienta z id={id_klienta} - BLOKADA."
             )
 
         features= self._przygotuj_features(row)
