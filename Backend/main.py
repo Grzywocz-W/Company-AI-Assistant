@@ -56,7 +56,7 @@ react.add_middleware(
 
 defaultModel ="gemi3_5_fl"
 
-#backendConfig = loadConfig('config.txt')
+#backendConfig = loadConfig('.env')
 modelName = backendConfig.get("MAIN_MODEL", defaultModel)
 
 try:
