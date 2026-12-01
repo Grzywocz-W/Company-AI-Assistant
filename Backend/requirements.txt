@@ -9,6 +9,7 @@ pandas
 numpy
 scikit-learn
 matplotlib
+seaborn
 
 # Backend Framework & Server
 fastapi
@@ -22,12 +23,13 @@ langchain
 langchain-core
 langchain-community
 langchain-ollama          # Needed for local integration
+langchain-text-splitters
 
 # Vector Database for RAG
 faiss-cpu                 # Use faiss-gpu if preferred, but faiss-cpu is highly stable
+pypdf
+docx2txt
 
 # Database Integration (MySQL)
-sqlalchemy
-pymysql
 mysql-connector-python
 Faker

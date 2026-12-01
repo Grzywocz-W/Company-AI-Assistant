@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+vectorDB/
+company_documents_for_ai/
+neural_network/saved_models/
+neural_network/data/
+agents/plik_testowy_dla_guardrail_database_agent.py
+agents/plik_testowy_dla_internet_agent.py
+agents/pytanie.py
+plik_testowy_dla_agenta_rag.py
+Uruchom_Backend.bat
+requirements.txt

@@ -1,0 +1,39 @@
+Na początek pamiętaj o dodaniu do .env swojego GEMINI_API_KEY,
+domyślne hasło admina to: admin_password
+Po zalogowaniu się do systemu wskazana jest jego zmiana z wykorzystaniem bcrypt
+
+Aby manualnie uruchomić system należy:
+1. docker load -i images.tar
+2. docker compose up -d
+3. Otwórz w przeglądarce: http://localhost:3000
+
+Można też skorzystać ze skryptu: START_APP.bat
+
+Aby sprawdzić logi backendu:
+docker compose logs backend
+
+
+Aby zatrzymać manualnie aplikację:
+docker compose stop
+lub
+docker compose down  (nie usunie wolumenu bazy sql)
+lub
+docker compose down -v  (usunie wolumeny danych)
+
+Można też skorzystać ze skryptu: STOP_APP.bat
+
+
+Dodatkowe uwagi:
+Po zmianie Gemini API:  
+	docker compose up -d
+Po dodaniu dokumentów do folderu data/DOCUMENTS:
+	docker compose exec backend python createVectorDB.py
+	docker compose restart backend
+	lub skrypt ZAKTUALIZUJ_O_DODANE_DOKUMENTY
+
+Przy ręcznym wgrywaniu eksportu bazy danych sql (należy dostosować):
+# W PowerShellu (Windows):
+	Get-Content .\moj_nowy_eksport.sql | docker compose exec -T db mysql -uroot -proot_password e_commerce_db
+
+# W zwykłym CMD lub Bashu:
+	docker compose exec -T db mysql -uroot -proot_password e_commerce_db < moj_nowy_eksport.sql

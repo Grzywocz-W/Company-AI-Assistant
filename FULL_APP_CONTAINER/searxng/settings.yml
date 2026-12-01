@@ -1,0 +1,43 @@
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "AgentSearch"
+
+server:
+  secret_key: "ecommerce_password"
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: false
+
+search:
+  safe_search: 0
+  default_lang: "pl"
+  formats:
+    - html
+    - json
+
+outgoing:
+  request_timeout: 10.0
+
+engines:
+  - name: google
+    engine: google
+    shortcut: g
+    disabled: false
+  - name: duckduckgo
+    engine: duckduckgo
+    shortcut: ddg
+    disabled: false
+  - name: bing
+    engine: bing
+    shortcut: bi
+    disabled: false
+  - name: brave
+    engine: brave
+    shortcut: br
+    disabled: false
+  - name: yahoo
+    engine: yahoo
+    shortcut: yh
+    disabled: false

@@ -1,0 +1,61 @@
+name: company-ai
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: e_commerce_db
+      TZ: Europe/Warsaw
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db_init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      SEARXNG_BASE_URL: http://searxng:8080/
+    volumes:
+      - ./searxng:/etc/searxng
+
+  backend:
+    image: company-ai-backend:1.0
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data/documents:/app/company_documents_for_ai
+      - ./data/vectorDB:/app/vectorDB
+      - ./data/saved_models:/app/neural_network/saved_models
+      - ./data/nn_data:/app/neural_network/data
+    depends_on:
+      db:
+        condition: service_healthy
+      searxng:
+        condition: service_started
+
+  frontend:
+    image: company-ai-frontend:1.0
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - backend
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+          gateway: 172.28.0.1
+
+volumes:
+  mysql_data:
