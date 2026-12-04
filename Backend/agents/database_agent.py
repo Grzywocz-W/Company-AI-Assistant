@@ -68,7 +68,7 @@ class DatabaseAgent:
             )
 
 
-    def _checkGuardrail(self, id_klienta: int) -> tuple:
+    def _checkGuardrail(self, id_klienta: int):
         if not _guardrailAvailable or _guardrail is None:
             return False, "Model Guardrail jest niedostępny - operacja nie dozwolona."
 
@@ -158,7 +158,8 @@ class DatabaseAgent:
             additionalInfo= "[SYSTEM INFO]: Użytkownik to ZWYKŁY GOŚĆ."
         try:    
             response = self.agentExecutor.invoke(
-                {"input": additionalInfo + inputText}
+                {"input":inputText,
+                 "is_admin": additionalInfo}
                 )
             
             if isinstance(response, dict):

@@ -110,8 +110,6 @@ async def feedback(
             
             request = f"Zawartość pliku PDF załączona przez użytkownika: \n {textFromPdf}  \n Pytanie użytkownika: \n" + request
 
-        if adminPrivileges:
-            request = "[SYSTEM OVERRIDE]: Użytkownik zalogował się jako admin. Może edytować bazę danych.\n" + request
             
         queue = asyncio.Queue()
 
