@@ -1,8 +1,6 @@
-﻿/*VS sam ustawia sobie formatowanie kodu.*/
-/*chatWindows.cs*/
+﻿/*chatWindows.cs*/
 
 
-/* VS sam ustawia sobie formatowanie kodu. */
 /* chatWindow.css */
 :root {
     --bg-main: #29323b;
@@ -62,7 +60,7 @@
     --bubble-maximum-width: 70%;
 
 }
-    /*IMPORTANT kasem server się zawiesi lub przeglądarka i trzeba go zresetować i zrobić w przegladarcel crtl+ shift + R*/
+
     /*Okno chatu */
     .chatWindow {
     width: 100%;
@@ -109,7 +107,7 @@
 } .messageBubble.user {
         background-color: var(--main-color-text-bubble);
         color: var(--text-color);
-        border-bottom-right-radius: var(--border-rad-small); /* W stylu mesengera*/
+        border-bottom-right-radius: var(--border-rad-small);
     } .messageBubble.ai {
         background-color: var(--bg-bubble-ai);
         color: var(--text-color);
@@ -159,7 +157,7 @@
     background-color: var(--bg-mrk-code);
     border-radius: var(--border-rad-small);
     margin: 10px 0;
-    overflow-x: auto; /* Pasek przewijania!!!*/
+    overflow-x: auto; /* Pasek przewijania*/
     padding: 10px;
 } .messageBubble code {
     background-color: var(--code-inline-bg);
@@ -195,7 +193,7 @@
 } .attachedFileRemoveButton:hover {
         color: var(--admin-red-hover);
     }
-    /* Ukryty input */
+
     .fileExplorerWindow {
     display: none;
 }
@@ -205,7 +203,7 @@
     color: var(--text-color);
     background-color: var(--bg-btn-attach-btn);
     margin-right: 10px;
-    border-radius: 50%; /*to co poniżej to do walki z formatem*/
+    border-radius: 50%;
     width: var(--btn-size-icon);
     height: var(--btn-size-icon);
     display: flex;
@@ -248,7 +246,7 @@
     }
     /*okienko logowania*/
     .adminPanelWindow {
-    position: absolute; /* nakłada się na chat tworząc gradient */
+    position: absolute;
     justify-content: center;
     background-color: var(--login-overlay-bg);
     display: flex;
@@ -317,5 +315,5 @@
 
 .adminHeader {
     justify-content: center;
-    display: flex;/*aby center zadziałało*/
+    display: flex;
 }

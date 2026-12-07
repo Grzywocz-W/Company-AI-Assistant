@@ -5,8 +5,6 @@ import sys
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_classic.agents import create_react_agent, AgentExecutor
 from langchain_core.prompts import PromptTemplate
-from langchain_core.chat_history import InMemoryChatMessageHistory
-from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_core.tools import Tool
 ####RAG
 from langchain_community.vectorstores import FAISS
@@ -23,11 +21,6 @@ api_key = os.getenv("Gemini_API_Key")
 class RagAgent:
     def __init__(self, model: modelsList, db_path: str = "vectorDB"):
         self.model = createLLM(model, temperature=0.0)
-##        self.agent = ChatGoogleGenerativeAI(
-##            model=model.value,#jest to enum, a nie tablica
-##            google_api_key=api_key,
-##            temperature=0.1#małą kreatywność
-##            )
 
         embeddingModel = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001", google_api_key=api_key)
 
@@ -69,7 +62,7 @@ class RagAgent:
         self.agentExecutor = AgentExecutor(
             agent = reactAgent,
             tools = self.tools,
-            verbose=True,#wypisuje w konsoli jak myśli
+            verbose=True,
             handle_parsing_errors=True,
             )
 
@@ -81,8 +74,8 @@ class RagAgent:
                 {"input": inputText}
                 )
         
-            if isinstance(response, dict):#czasem zwracany jest słownik, a czasem nie
-                return response.get("output", str(response))#trzba sparsować na str
+            if isinstance(response, dict):
+                return response.get("output", str(response))
             else:
                 return str(response)
         

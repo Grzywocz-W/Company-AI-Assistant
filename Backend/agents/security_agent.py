@@ -15,10 +15,9 @@ api_key = os.getenv("Gemini_API_Key")
 class SecurityAgent:
 
     def __init__(self, model: modelsList):
-        # Niska temperatura — agent ma być deterministyczny, nie kreatywny
+        # Niska temperatura, ponieważ agent ma być deterministyczny, nie kreatywny
         self.model = createLLM(model, temperature=0.0)
 
-        #sam agent dokonuje analizy
         def analyzePrompt(text: str):
             #pętla analizy
             return f"Analiza wejścia: {text}"

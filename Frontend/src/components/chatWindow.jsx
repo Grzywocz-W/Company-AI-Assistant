@@ -20,9 +20,9 @@ import
     from '../constants/agentCallingStatus';
 import
 {
-    BASE_URL//podstawowy URL PODCZAS TETSOWANIA
+    BASE_URL
 }
-    from '../constants/config'//teraz jest w config.
+    from '../constants/config'
 
 export default function ChatWindow()
 {
@@ -31,9 +31,9 @@ export default function ChatWindow()
 
 
     const [userInput, setUserInput] = useState('');
-    //const [responseText, setResponseText] = useState('');//chyba niepotrzebne
+
     const [messagesList, setMessagesList] = useState([]);
-    const [isResponding, setIsResponding] = useState(false);//domyślnie nie odpowiada
+    const [isResponding, setIsResponding] = useState(false);
 
     const [sessionID, setSessionID] = useState("");
 
@@ -45,7 +45,7 @@ export default function ChatWindow()
 
     const messageEndingRef = useRef(null);
 
-    const [attachedFile, setAttachedFile] = useState(null);//nieobowiązkowe
+    const [attachedFile, setAttachedFile] = useState(null);
     const attachedFileRef = useRef(null);
 
 
@@ -58,8 +58,8 @@ export default function ChatWindow()
     useEffect(
         () =>
     {
-        const randSessID = "ses_" + crypto.randomUUID();//potem dodać numerowanie sesji
-        setSessionID(randSessID);// podkreśla bo nie generuje losowe treści i taki jest problem
+        const randSessID = "ses_" + crypto.randomUUID();
+        setSessionID(randSessID);
 
         //najpierw sprawdzamy ip admina, potem timer
         const adminIpVerification = async () =>
@@ -240,7 +240,7 @@ export default function ChatWindow()
         {
             return;
         }
-        //testuje zapytanie
+
         try
         {
             const response = await fetch(`${BASE_URL}/admin-login`,

@@ -4,7 +4,7 @@ import
 {
     BASE_URL
 }
-    from '../constants/config'//importujemy z innego pliku
+    from '../constants/config'
 
 export const sendTextToFastAPI = async (
     text,
@@ -14,7 +14,7 @@ export const sendTextToFastAPI = async (
     onStatusChange = null
 ) =>
 {
-    const fastApiRequestDataForm = new FormData();//aby dodać pdf'a trzeba stworzyć forma
+    const fastApiRequestDataForm = new FormData();
 
     //nazwy pól muszą się zgadzać z tym co jest w main.py (backend)
     fastApiRequestDataForm.append(
@@ -89,7 +89,7 @@ export const sendTextToFastAPI = async (
             const lines = streamBuffer.split('\n');
 
             let poppedLines = lines.pop();
-            //ostatnia linijka może nie być pełna
+
             streamBuffer = poppedLines;
             for (const line of lines)// of nie in
             {

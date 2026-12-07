@@ -73,12 +73,6 @@ def pobierz_dane_z_bazy() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-'''def oblicz_wskaznik_zwrotow(row: pd.Series) -> float:
-    if float(row['liczba_zamowien']) == 0.0:
-        return 0.0
-    return round(float(row['liczba_zwrotow']) / float(row['liczba_zamowien']), 4)'''
-
-
 def generuj_etykiete(row: pd.Series) -> int:
     """
     Deterministyczna logika guardrail — zwraca 1 (dozwolone) lub 0 (blokada).
@@ -136,7 +130,7 @@ def generuj_dataset():
                             df['liczba_zamowien'].astype(float).replace(0, np.nan)).fillna(0.0).round(4)
     df['decyzja']          = df.apply(generuj_etykiete, axis=1)
 
-    # Kolejność musi być identyczna jak INPUT_DIM=10 w modelu!
+    # Kolejność musi być identyczna jak INPUT_DIM=10 w modelu
     kolumny_modelu = [
         'typ_konta_num',       # 0
         'dni_jako_klient',     # 1
@@ -156,7 +150,7 @@ def generuj_dataset():
     print(df_model['decyzja'].value_counts())
     print(f"Łącznie rekordów realnych: {len(df_model)}")
 
-    # --- KROK 3: Augmentacja syntetyczna ---
+    # --- KROK 3: Wygenerowanie danych syntetycznych ----
     print("\n[DATASET] Generowanie danych syntetycznych...")
     np.random.seed(42)
     syntetyczne = []
@@ -174,8 +168,6 @@ def generuj_dataset():
         wskaznik_zwrotow = round(liczba_zwrotow / liczba_zamowien, 4)
         liczba_anulowanych = int(np.random.poisson(lam=0.8))
 
-        # Time-window — proporcjonalnie do całości
-        # Zakładamy że ostatnie 30 dni to ~1/6 wszystkich zamówień
         zamowienia_30dni   = int(np.random.binomial(n=liczba_zamowien, p=0.17))
         wydatki_30dni      = round(suma_wydatkow * np.random.uniform(0.0, 0.35), 2)
         anulowane_30dni    = int(np.random.binomial(n=liczba_anulowanych + 1, p=0.25))
@@ -208,10 +200,10 @@ def generuj_dataset():
 
     df_syntetyczne = pd.DataFrame(syntetyczne)
 
-    # --- KROK 4: Połącz i dodaj szum ---
+    # --- KROK 4: Połączenie i dodanie szumu ---
     df_final = pd.concat([df_model, df_syntetyczne], ignore_index=True)
 
-    # 5% szumu — sieć uczy się granicy decyzyjnej, nie if-ów
+    # 5% szumu - sieć uczy się granicy decyzyjnej, nie if-ów
     idx_szum = np.random.choice(len(df_final),
                                 int(0.05 * len(df_final)),
                                 replace=False)

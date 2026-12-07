@@ -111,7 +111,7 @@ PRODUKTY_MOCK = {
 
 
 
-#####===========cześć właściwa++++###
+#####===========cześć właściwa====###
 
 
 def generuj_baze_danych(liczba_klientow=300, liczba_zamowien=1000):

@@ -6,9 +6,7 @@ import traceback
 import time
 import asyncio
 from contextlib import asynccontextmanager
-#obsługa PDF'a
-#import io 
-#import pypdf
+
 ####API
 import bcrypt
 import uvicorn
@@ -28,11 +26,11 @@ from mainPY_funcs.sessionOrganizer import sessionsDict, checkSessionLifespan
 backendConfig = loadConfig('.env')
 
 
-@asynccontextmanager #bez tego nie działa
+@asynccontextmanager
 async def sessionGarbageCollector(app: FastAPI):
     garbageCollector = asyncio.create_task(checkSessionLifespan())
     yield
-    garbageCollector.cancel()#wyłączyć po zatrzymaniu
+    garbageCollector.cancel()
 
 react = FastAPI(lifespan = sessionGarbageCollector )
 
@@ -42,7 +40,6 @@ origins =[
     ########################
     "http://localhost:54557",
     "http://127.0.0.1:54557",
-    #"http://192.168.1.15:54557",
 ]
 
 react.add_middleware(
@@ -56,7 +53,6 @@ react.add_middleware(
 
 defaultModel ="gemi3_5_fl"
 
-#backendConfig = loadConfig('.env')
 modelName = backendConfig.get("MAIN_MODEL", defaultModel)
 
 try:
@@ -65,36 +61,22 @@ except Exception as e:
     print("Nie ma takiego modelu")
     model = modelsList[defaultModel]
 
-#coordAgent = CoordinatorAgent(model=model)
 
-
-#!!!!!DODAĆ ZWALNANIE PAMIĘCI!!!!!!!
-
-
-#przez dodanie załącznika pdf nie wysyłamy już Message requesta
-#class messageRequest(BaseModel):
-#    sessionID: str#liczba dla klientów, tekst dla admina itp.
-#    text: str
-
-
-acceptedFilesFormat = ['PDF']#na przyszłość do rozbudowy
+acceptedFilesFormat = ['PDF']
 
 
 @react.post("/chat")
 async def feedback(
     sessionID: str = Form(...),
-    request: str = Form(...),#ID i prompt są teraz jak formularz
-    #isAdmin:bool = Form(False),
+    request: str = Form(...),
     attachedFile: UploadFile = File(None)# jako opcjonalny plik
     ):
-#async def feedback(request: messageRequest):#asynchroniczna aby otrzymać pdf'a
     try:
-        #currentSession = request.sessionID
         currentSession = sessionID
         
         now = time.time()
         if currentSession not in sessionsDict:
-            sessionsDict[currentSession] ={#nie można dać do następnej linijki
+            sessionsDict[currentSession] ={
                 'agent':CoordinatorAgent(model=model),
                 'born': now,#obecny czas
                 'isAdmin': False
@@ -105,7 +87,7 @@ async def feedback(
         adminPrivileges = sessionsDict[currentSession].get('isAdmin', False)#domyślnie fałsz
 
         if attachedFile and attachedFile.filename.endswith('.pdf'):
-            pdfContent = await attachedFile.read()#jest to funkcja asynchroniczna
+            pdfContent = await attachedFile.read()
             textFromPdf = extractFromPDF(pdfContent)
             
             request = f"Zawartość pliku PDF załączona przez użytkownika: \n {textFromPdf}  \n Pytanie użytkownika: \n" + request
@@ -140,11 +122,8 @@ async def feedback(
             finally:
                 await receiver
         return StreamingResponse(responseStream(), media_type="application/x-ndjson")
-        #response = sessionsDict[currentSession]['agent'].coordinatorResponse(request.text)
-        #response = sessionsDict[currentSession]['agent'].coordinatorResponse(request)
+
         
-        #return {'result': response.content}
-        #return {'result': response}
     except Exception as e:
         print(f"\n[!!!] KRYTYCZNY BŁĄD W MAIN.PY: {str(e)}\n")
         

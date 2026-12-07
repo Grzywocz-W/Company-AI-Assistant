@@ -31,7 +31,6 @@ class GuardrailDataset(Dataset):
 
 def train():
     #1. Wczytanie datasetu
-    # Skrypt włącza się z poziomu Backend/neural_network/ więc wykorzystana ścieżka względna
     torch.manual_seed(42)
     np.random.seed(42)
     sciezka_csv = 'data/guardrail_dataset.csv'
@@ -72,7 +71,7 @@ def train():
         X, y,
         test_size=0.2,
         random_state=42,
-        stratify=y          # zachowuje proporcje klas 0/1
+        stratify=y
     )
     print(f"[TRAIN] Zbiór treningowy: {len(X_train)} próbek")
     print(f"[TRAIN] Zbiór testowy:    {len(X_test)} próbek\n")
@@ -84,7 +83,7 @@ def train():
     X_train = scaler.fit_transform(X_train)
     X_test  = scaler.transform(X_test)
 
-    # zapisanie scalera — guardrail_checker.py użyje go przy inferencji
+    # zapisanie scalera - guardrail_checker.py użyje go przy inferencji
     os.makedirs('saved_models', exist_ok=True)
     with open('saved_models/scaler.pkl', 'wb') as f:
         pickle.dump(scaler, f)

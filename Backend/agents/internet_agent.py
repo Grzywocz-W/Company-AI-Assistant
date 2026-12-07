@@ -6,8 +6,6 @@ import sys
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_classic.agents import create_react_agent, AgentExecutor
 from langchain_core.prompts import PromptTemplate
-from langchain_core.chat_history import InMemoryChatMessageHistory
-from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_core.tools import Tool
 ###internet
 from langchain_community.tools import DuckDuckGoSearchRun
@@ -27,22 +25,12 @@ api_key = os.getenv("Gemini_API_Key")
 class InternetAgent:
     def __init__(self, model: modelsList):
         self.model = createLLM(model, temperature=0.3)
-##        self.agent = ChatGoogleGenerativeAI(
-##            model=model.value,#jest to enum, a nie tablica
-##            google_api_key=api_key,
-##            temperature=0.3#Wyższa kreatywność
-##            )
-        
-        #self.searchInternet = DuckDuckGoSearchRun()
+
         self.searxInternet = SearxSearchWrapper(
             searx_host=backendConfig.get("SEARXNG_URL", "http://localhost:8080")  # adres kontenera
         )
         
         self.tools =[
-            #Tool(name = "DuckDuckGoSearch",
-                 #func= self.searchInternet.run,
-                 #description = "Używaj do przeszukania internetu"
-                 #),
             Tool(
                 name="SearXNGSearch",
                 func=self.searchSearXNG,
@@ -57,7 +45,7 @@ class InternetAgent:
         self.agentExecutor = AgentExecutor(
             agent = reactAgent,
             tools = self.tools,
-            verbose=True,#wypisuje w konsoli jak myśli
+            verbose=True,
             handle_parsing_errors=True,
             )
 
@@ -93,10 +81,7 @@ class InternetAgent:
                 return response.get("output", str(response))
             else:
                 return str(response)
-        
 
-        ###odpowiedź zawiera też podpis(signature)
-        #response = response.content#wydobywamy tylko zawartość
         except Exception as e:
             print(f"[AgentInternetu]  Błąd agenta internetowego: {e}")
             return f"Błąd systemu: Błąd agenta Intenernetu {e}"

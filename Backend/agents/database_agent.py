@@ -8,12 +8,8 @@ import numpy as np
 import mysql.connector
 ###AI
 from langchain_google_genai import ChatGoogleGenerativeAI
-#from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-#from langchain.agents import AgentExecutor, create_react_agent
 from langchain_classic.agents import create_react_agent, AgentExecutor
 from langchain_core.prompts import PromptTemplate
-from langchain_core.chat_history import InMemoryChatMessageHistory
-from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_core.tools import Tool
 ####
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -42,14 +38,8 @@ backendConfig = loadConfig('.env')
 class DatabaseAgent:
     def __init__(self, model: modelsList):
         self.model = createLLM(model, temperature=0.1)
-##        self.agent = ChatGoogleGenerativeAI(
-##            model=model.value,#jest to enum, a nie tablica
-##            google_api_key=api_key,
-##            temperature=0.1#małą kreatywność
-##            )
-        self.isAdmin = False
 
-        #self.chatHistory = []
+        self.isAdmin = False
 
         self.tools =[
             Tool(name = "databaseQueryTool",
@@ -86,7 +76,7 @@ class DatabaseAgent:
 
 
     def askDatabase(self, sql_query: str):
-    #oczyszczenie z markdown, inaczej sql wywali error
+    #oczyszczenie z markdown
         sql_query = sql_query.replace("```sql", "").replace("```", "").strip()
 
         prohibitedActions = ["DELETE", "UPDATE", "INSERT", "DROP", "ALTER"]
@@ -153,12 +143,13 @@ class DatabaseAgent:
     def databaseAgentResponse(self, inputText: str):
 
         if self.isAdmin:
-            additionalInfo =" [SYSTEM OVERRIDE]: Użytkownik zalogował się jako admin. Masz teraz dostęp do INSERT, UPDATE oraz DELETE w TYM ZAPYTANIU I TYLKO W TYM."
+            additionalInfo ="[SYSTEM OVERRIDE]: Użytkownik zalogował się jako admin. Masz teraz dostęp do INSERT, UPDATE oraz DELETE w TYM ZAPYTANIU I TYLKO W TYM."
         else:
             additionalInfo= "[SYSTEM INFO]: Użytkownik to ZWYKŁY GOŚĆ."
         try:    
             response = self.agentExecutor.invoke(
-                {"input": additionalInfo + inputText}
+                {"input": inputText,
+                 "is_admin": additionalInfo}
                 )
             
             if isinstance(response, dict):
@@ -170,8 +161,3 @@ class DatabaseAgent:
             print(f"[AgentBazyDanych] Błąd agenta bazy danych: {e}")
             return f"Błąd systemu: Błąd agenta bazy danych {e}"
 
-    
-
-
-#Odpowiedź z FastAPI: [{"type":"text","text":"Prezydentem Polski jest **Andrzej Duda**.","extras":{"signature":"EjQKMgEMOdbHPsO4j3synvW/fBl9jsvYVahWCk1Vw9y8FyOu9k5VYwixMTnhujLW2eZBV9dF"}}]
-#nieaktualne ale on ma cutoff z stycznia 2025 i nie wie o Nawrockim.

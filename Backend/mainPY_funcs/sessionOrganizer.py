@@ -13,8 +13,8 @@ sessionsDict= {}#'Michal', <obiekt>
 
 async def checkSessionLifespan():
     while True:
-        await asyncio.sleep(300)#co 5 minut
-        now = time.time()#obecny czas
+        await asyncio.sleep(300)
+        now = time.time()
 
         sessionsToDelete = []
         for sesID, data in sessionsDict.items():

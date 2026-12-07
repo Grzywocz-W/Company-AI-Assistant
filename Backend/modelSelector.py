@@ -20,7 +20,7 @@ def createLLM(model_enum: modelsList, temperature = 0.0):
             temperature=temperature
             )
         return googleLLM  
-##    elif aiCompany == "openai":Potem dodać OpenAI
+##    elif aiCompany == "openai":
 ##        openAiLLM = ChatOpenAI(
 ##            model=modelName,
 ##            api_key=os.getenv("OPENAI_API_KEY"),

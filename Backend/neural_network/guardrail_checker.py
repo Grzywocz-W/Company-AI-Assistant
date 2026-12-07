@@ -141,8 +141,6 @@ class GuardrailChecker:
             return None
 
 
-    #wektor cech
-
     def _przygotuj_features(self, row: dict) -> np.ndarray:
         liczba_zamowien = int(row['liczba_zamowien'])
         liczba_zwrotow  = int(row['liczba_zwrotow'])
